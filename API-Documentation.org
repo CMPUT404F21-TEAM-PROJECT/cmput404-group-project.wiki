@@ -94,7 +94,7 @@
     "type": "like",
     "summary": "Michelle liked your post.",
     "author": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/",
-    "object": "http://127.0.0.1:5454/authors/c1e3db8ccea4541a0f3d7e5c75feb3fb/"
+    "object": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/"
 }
 #+END_SRC
 
