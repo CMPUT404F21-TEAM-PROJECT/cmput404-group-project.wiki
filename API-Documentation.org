@@ -160,6 +160,28 @@
 - URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}=
 - Authentication: Must be authenticated as AUTHOR_ID
 
+** Register a New User/Author
+- POST [local]: Creates a new user and author
+- URL: =/register/
+- Authentication: None
+- Request structure:
+#+BEGIN_SRC json
+{
+    "username":"h",
+    "password":"a"
+}
+
+** Login Author and allows them to make authenticated requests
+- POST [local]: Logs into the website and returns a jwt authorization token
+- URL: =/login/
+- Authentication: None
+- Request structure:
+#+BEGIN_SRC json
+{
+    "username":"h",
+    "password":"a"
+}
+
 ** Get All Authors
 - GET [local, remote]: retrieve all profiles on the server (paginated)
 - URL: =/authors/=
@@ -281,6 +303,20 @@
         }
     ]
 }
+#+END_SRC
+
+** Add an New Comment to Post
+- POST [local]: Add a new comment to a post
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
+- Authentication: Must be authenticated as AUTHOR_ID
+- Request structure:
+#+BEGIN_SRC json
+{
+    "post_id":"89205e4f-bb1e-40dc-8165-b4b71e532b48",
+    "contentType":"text/html",
+    "comment":"My First Comment"
+}
+
 #+END_SRC
 
 ** Get Single Comment
