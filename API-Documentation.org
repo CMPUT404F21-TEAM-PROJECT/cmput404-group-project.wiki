@@ -170,6 +170,7 @@
     "username":"h",
     "password":"a"
 }
+#+END_SRC
 
 ** Login Author and allows them to make authenticated requests
 - POST [local]: Logs into the website and returns a jwt authorization token
@@ -178,9 +179,10 @@
 - Request structure:
 #+BEGIN_SRC json
 {
-    "username":"h",
-    "password":"a"
+        "username":"h",
+        "password":"a"
 }
+#+END_SRC
 
 ** Get All Authors
 - GET [local, remote]: retrieve all profiles on the server (paginated)
@@ -305,7 +307,7 @@
 }
 #+END_SRC
 
-** Add an New Comment to Post
+** Add a New Comment to Post
 - POST [local]: Add a new comment to a post
 - URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
 - Authentication: Must be authenticated as AUTHOR_ID
