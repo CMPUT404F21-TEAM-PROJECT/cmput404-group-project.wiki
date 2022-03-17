@@ -251,3 +251,68 @@
 - DELETE [local]: Delete an author
 - URL: =/authors/{AUTHOR_ID}/=
 - Authentication: None required
+
+** Get Single Post Comments
+- GET [local]: Get comments for a single post
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
+- Authentication: None required
+- Response structure:
+#+BEGIN_SRC json
+ {
+"type": "comments",
+    "items": [
+        {
+            "id": "74b81004-0c7a-486e-95f1-b7175ed801e3",
+            "type": "comment",
+            "contentType": "text/markdown",
+            "comment": "sssss",
+            "published": "2022-03-11T20:40:36.258425-07:00",
+            "post_id": "89205e4f-bb1e-40dc-8165-b4b71e532b48",
+            "author": "e6d0982a-e9d7-4a34-b2a8-2e18390bb935"
+        },
+        {
+            "id": "c008a3f1-4fe5-4df1-97ce-b811ec662264",
+            "type": "comment",
+            "contentType": "text/markdown",
+            "comment": "hello",
+            "published": "2022-03-11T20:29:16.204801-07:00",
+            "post_id": "89205e4f-bb1e-40dc-8165-b4b71e532b48",
+            "author": "cb84c400-1683-475c-ad17-a77c548ee873"
+        }
+    ]
+}
+ }
+#+END_SRC
+
+** Get Single Comment
+- GET [local]: Get single comment for a post
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
+- Authentication: None required
+- Response structure:
+#+BEGIN_SRC json
+ {
+    "id": "c008a3f1-4fe5-4df1-97ce-b811ec662264",
+    "type": "comment",
+    "contentType": "text/markdown",
+    "comment": "hello",
+    "published": "2022-03-11T20:29:16.204801-07:00",
+    "post_id": "89205e4f-bb1e-40dc-8165-b4b71e532b48",
+    "author": "cb84c400-1683-475c-ad17-a77c548ee873"
+ }
+#+END_SRC
+
+** Update an Existing Comment
+- PUT [local]: Update an existing comment
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
+- Authentication: Must be authenticated as AUTHOR_ID
+- Request structure:
+#+BEGIN_SRC json
+{
+    "comment":"Updated Comment"
+}
+#+END_SRC
+
+** Delete an Existing Comment
+- DELETE [local]: Deletes an existing comment
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
+- Authentication: Must be authenticated as AUTHOR_ID
