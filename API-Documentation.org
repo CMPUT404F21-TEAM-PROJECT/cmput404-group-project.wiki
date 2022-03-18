@@ -276,6 +276,224 @@
 - URL: =/authors/{AUTHOR_ID}/=
 - Authentication: None required
 
+** Get All Public Posts
+- GET [local, remote]: retrieve all public posts on the server (paginated)
+- URL: =/public-posts/=
+- Authentication: None required
+- Response example:
+#+BEGIN_SRC json
+      {
+          "type": "posts",      
+          "items":[
+            {
+                "type":"post",
+                "title":"A Friendly post title about a post about web dev",
+                "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+                "source":"http://lastplaceigotthisfrom.com/posts/yyyyy",
+                "origin":"http://whereitcamefrom.com/posts/zzzzz",
+                "description":"This post discusses stuff -- brief",
+                "contentType":"text/plain",
+                "content":"some content",
+                "author":{
+                    "type":"author",
+                    "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                    "host":"http://127.0.0.1:5454/",
+                    "displayName":"Lara Croft",
+                    "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                    "github": "http://github.com/laracroft",
+                    "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+                },
+                "categories":"web, tutorial",
+                "comments":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments"
+                "published":"2015-03-09T13:07:04+00:00",
+                "visibility":"PUBLIC",
+                "unlisted":false
+            },
+            {
+                "type":"post",
+                "title":"DID YOU READ MY POST YET?",
+                "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/999999983dda1e11db47671c4a3bbd9e",
+                "source":"http://lastplaceigotthisfrom.com/posts/yyyyy",
+                "origin":"http://whereitcamefrom.com/posts/zzzzz",
+                "description":"Whatever",
+                "contentType":"text/plain",
+                "content":"Are you even reading my posts Arjun?",
+                "author":{
+                    "type":"author",
+                    "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                    "host":"http://127.0.0.1:5454/",
+                    "displayName":"Lara Croft",
+                    "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                    "github": "http://github.com/laracroft",
+                    "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+                },
+                "categories":"web, tutorial",
+                "comments":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments"
+                "published":"2015-03-09T13:07:04+00:00",
+                "visibility":"PUBLIC",
+                "unlisted":false
+            }
+          ]
+      }
+#+END_SRC
+
+** Get All Posts by an author
+- GET [local, remote]: Get all posts written by AUTHOR_ID given as an argument, that are viewable by the currently authenticated author (paginated)
+- URL: =/authors/{AUTHOR_ID}/posts/=
+- Authentication: Must be authenticated author
+- Response example:
+#+BEGIN_SRC json
+      {
+        "type": "posts",
+        "items": [
+            {
+                "id": "5fafdd0a-be41-418c-9d10-8e995b848e4f",
+                "type": "post",
+                "title": "asdf",
+                "contentType": "text/plain",
+                "content": "asdf",
+                "description": "asdf",
+                "visibility": "PUBLIC",
+                "published": "2022-03-18T11:47:28.180329-06:00",
+                "source": "",
+                "origin": "",
+                "categories": "asdf",
+                "unlisted": false,
+                "viewableBy": "",
+                "author": {
+                    "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+                    "type": "author",
+                    "url": null,
+                    "host": null,
+                    "displayName": "asdf",
+                    "github": null,
+                    "profileImage": null
+                }
+            },
+            {
+                "id": "30e8c881-53bc-4dd6-a3b2-34f1ee07fe18",
+                "type": "post",
+                "title": "asdffd",
+                "contentType": "text/plain",
+                "content": "dfs",
+                "description": "sdf",
+                "visibility": "PUBLIC",
+                "published": "2022-03-18T15:32:46.551601-06:00",
+                "source": "",
+                "origin": "",
+                "categories": "dfds",
+                "unlisted": false,
+                "viewableBy": "",
+                "author": {
+                    "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+                    "type": "author",
+                    "url": null,
+                    "host": null,
+                    "displayName": "asdf",
+                    "github": null,
+                    "profileImage": null
+                }
+            }
+        ]
+    }
+#+END_SRC
+
+** Get Single Post
+- GET [local, remote]: retrieve a single post
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/=
+- Authentication: User must meet post visibility and viewableBy requirements
+- Response example:
+#+BEGIN_SRC json
+      {
+        "id": "5fafdd0a-be41-418c-9d10-8e995b848e4f",
+        "type": "post",
+        "title": "Thsi is a title",
+        "contentType": "text/plain",
+        "content": "This is the content",
+        "description": "This is the description",
+        "visibility": "PUBLIC",
+        "published": "2022-03-18T11:47:28.180329-06:00",
+        "source": "",
+        "origin": "",
+        "categories": "cats",
+        "unlisted": false,
+        "viewableBy": "",
+        "author": {
+            "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+            "type": "author",
+            "url": null,
+            "host": null,
+            "displayName": "asdf",
+            "github": null,
+            "profileImage": null
+        }
+    }
+#+END_SRC
+
+** Add post with specific id
+- PUT [local]: Add a new post with a given id
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/=
+- Authentication: Must be authenticated as AUTHOR_ID
+- Request structure:
+#+BEGIN_SRC json
+    {
+        "id":"5274733c-521b-43f0-9b69-fbae7e3a1687"
+        "title":"This is my title",
+        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "contentType":"text/plain",
+        "content":"This is my content",
+        "description":"This is my description",
+        "visibility":"PUBLIC",
+        "unlisted":false,
+        "categories":"cats",
+        "viewableBy":""
+    }
+#+END_SRC
+
+** Add post with random id, return new post object
+- POST [local]: Add a new post with a random, unique id
+- URL: =/authors/{AUTHOR_ID}/posts/=
+- Authentication: Must be authenticated as AUTHOR_ID
+- Request structure:
+#+BEGIN_SRC json
+    {
+        "title":"This is my title",
+        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "contentType":"text/plain",
+        "content":"This is my content",
+        "description":"This is my description",
+        "visibility":"PUBLIC",
+        "unlisted":false,
+        "categories":"cats",
+        "viewableBy":""
+    }
+#+END_SRC
+
+** Update Post
+- POST [local]: Update an existing post's details
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/=
+- Authentication: Must be authenticated as AUTHOR_ID
+- Request structure:
+#+BEGIN_SRC json
+    {
+        "id":"new-id"
+        "title":"This is my new title",
+        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "contentType":"text/plain",
+        "content":"This is my new content",
+        "description":"This is my new description",
+        "visibility":"PUBLIC",
+        "unlisted":false,
+        "categories":"cats",
+        "viewableBy":""
+    }
+#+END_SRC
+
+** Delete an Existing Post
+- DELETE [local]: Deletes an existing post
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/
+- Authentication: Must be authenticated as AUTHOR_ID
+
 ** Get Single Post Comments
 - GET [local]: Get comments for a single post
 - URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
