@@ -69,7 +69,8 @@
 #+BEGIN_SRC json
 {
     "type": "post",
-    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e",
+    "author": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/" # author of the post
 }
 #+END_SRC
 - Request structure for sending a *follow request*:
@@ -85,7 +86,8 @@
 #+BEGIN_SRC json
 {
     "type": "comment",
-    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments/f6255bb01c648fe967714d52a89e8e9c"
+    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments/f6255bb01c648fe967714d52a89e8e9c",
+    "author": "http://127.0.0.1:5454/authors/c1e3db8ccea4541a0f3d7e5c75feb3fb/" # author of the comment
 }
 #+END_SRC
 - Request structure for sending a *like*:
