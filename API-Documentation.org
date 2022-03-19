@@ -63,7 +63,7 @@
 
 **  Post to Inbox
 - POST [local, remote]: send a post, follow request, like or comment to the inbox of AUTHOR_ID
-- Authentication: Must be authenticated as a follower of AUTHOR_ID
+- Authentication: Must be authenticated as a follower of AUTHOR_ID (except for sending a follow request, which requires no authentication)
 - URL: =/authors/{AUTHOR_ID}/inbox/=
 - Request structure for sending a *post*:
 #+BEGIN_SRC json
