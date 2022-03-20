@@ -574,7 +574,7 @@
 - URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
 - Authentication: Must be authenticated as AUTHOR_ID
 
-**  Send a like to an authors inbox
+** Get all the likes on an author's post
 - GET [local, remote] a list of likes from other authors on AUTHOR_ID’s post POST_ID
 - Authentication: None required 
 - URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/likes=
@@ -605,9 +605,9 @@
             "author":{
                 "type":"author",
                 "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
                 "host":"http://127.0.0.1:5454/",
                 "displayName":"Lara Croft",
-                "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
                 "github": "http://github.com/laracroft",
                 "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
             },
