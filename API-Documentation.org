@@ -584,7 +584,6 @@
     "type":"liked",
     "items":[
         {
-            "@context": "https://www.w3.org/ns/activitystreams",
             "summary": "Greg Johnson Likes your post",         
             "type": "Like",
             "author":{
@@ -599,7 +598,6 @@
             "object":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471/posts/764efa883dda1e11db47671c4a3bbd9e"
         },
         {
-            "@context": "https://www.w3.org/ns/activitystreams",
             "summary": "Lara Croft Likes your post",         
             "type": "Like",
             "author":{
@@ -616,3 +614,88 @@
     ]
 }
 #+END_SRC
+
+** Get all the likes on an author's comment
+- GET [local, remote] a list of likes from other authors on AUTHOR_ID’s post POST_ID comment COMMENT_ID
+- Authentication: None required 
+- URL: =/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes=
+- Response example:
+#+BEGIN_SRC json
+{
+    "type":"liked",
+    "items":[
+        {
+            "summary": "Greg Johnson Likes your comment",         
+            "type": "Like",
+            "author":{
+                "type":"author",
+                "id":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "url":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Greg Johnson",
+                "github": "http://github.com/gjohnson",
+                "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+            },
+            "object":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471/posts/764efa883dda1e11db47671c4a3bbd9e/comments/244eda683fdn1e97db27973c4a3gbi9e"
+        },
+        {
+            "summary": "Lara Croft Likes your comment",         
+            "type": "Like",
+            "author":{
+                "type":"author",
+                "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Lara Croft",
+                "github": "http://github.com/laracroft",
+                "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+            },
+            "object":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471/posts/764efa883dda1e11db47671c4a3bbd9e/comments/244eda683fdn1e97db27973c4a3gbi9e"
+        }
+    ]
+}
+#+END_SRC
+
+
+** Get all likes an author has sent
+- GET [local, remote] list what public things AUTHOR_ID liked.
+- Authentication: None required 
+- URL: =/authors/{AUTHOR_ID}/liked=
+- Response example:
+#+BEGIN_SRC json
+{
+    "type":"liked",
+    "items":[
+        {
+            "summary": "Greg Johnson Likes your comment",         
+            "type": "Like",
+            "author":{
+                "type":"author",
+                "id":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "url":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Greg Johnson",
+                "github": "http://github.com/gjohnson",
+                "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+            },
+            "object":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471/posts/764efa883dda1e11db47671c4a3bbd9e/comments/244eda683fdn1e97db27973c4a3gbi9e"
+        },
+        {
+            "summary": "Greg Johnson Likes your post",         
+            "type": "Like",
+            "author":{
+                "type":"author",
+                "id":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "url":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Greg Johnson",
+                "github": "http://github.com/gjohnson",
+                "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+            },
+            "object":"http://127.0.0.1:5454/authors/1d698d25ff008f7538453c120f581471/posts/764efa883dda1e11db47671c4a3bbd9e"
+        }
+    ]
+}
+#+END_SRC
+
+
