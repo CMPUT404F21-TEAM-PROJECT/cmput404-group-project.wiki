@@ -349,7 +349,7 @@
         "type": "posts",
         "items": [
             {
-                "id": "5fafdd0a-be41-418c-9d10-8e995b848e4f",
+                "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e",
                 "type": "post",
                 "title": "asdf",
                 "contentType": "text/plain",
@@ -363,7 +363,7 @@
                 "unlisted": false,
                 "viewableBy": "",
                 "author": {
-                    "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+                    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
                     "type": "author",
                     "url": null,
                     "host": null,
@@ -373,7 +373,7 @@
                 }
             },
             {
-                "id": "30e8c881-53bc-4dd6-a3b2-34f1ee07fe18",
+                "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9f",
                 "type": "post",
                 "title": "asdffd",
                 "contentType": "text/plain",
@@ -387,7 +387,7 @@
                 "unlisted": false,
                 "viewableBy": "",
                 "author": {
-                    "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+                    "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
                     "type": "author",
                     "url": null,
                     "host": null,
@@ -407,7 +407,7 @@
 - Response example:
 #+BEGIN_SRC json
       {
-        "id": "5fafdd0a-be41-418c-9d10-8e995b848e4f",
+        "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e",
         "type": "post",
         "title": "Thsi is a title",
         "contentType": "text/plain",
@@ -421,7 +421,7 @@
         "unlisted": false,
         "viewableBy": "",
         "author": {
-            "id": "6174733c-521b-43f0-9b69-fbae7e3a1907",
+            "id": "http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
             "type": "author",
             "url": null,
             "host": null,
@@ -439,9 +439,9 @@
 - Request structure:
 #+BEGIN_SRC json
     {
-        "id":"5274733c-521b-43f0-9b69-fbae7e3a1687"
+        "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
         "title":"This is my title",
-        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "author":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
         "contentType":"text/plain",
         "content":"This is my content",
         "description":"This is my description",
@@ -460,7 +460,7 @@
 #+BEGIN_SRC json
     {
         "title":"This is my title",
-        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "author":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
         "contentType":"text/plain",
         "content":"This is my content",
         "description":"This is my description",
@@ -480,7 +480,7 @@
     {
         "id":"new-id"
         "title":"This is my new title",
-        "author":"6174733c-521b-43f0-9b69-fbae7e3a1907",
+        "author":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
         "contentType":"text/plain",
         "content":"This is my new content",
         "description":"This is my new description",
