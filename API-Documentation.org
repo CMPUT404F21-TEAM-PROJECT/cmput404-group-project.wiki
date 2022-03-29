@@ -138,7 +138,7 @@
 
 ** Check follower
 - GET [local, remote]: Check if FOREIGN_AUTHOR_ID is a follower of AUTHOR_ID
-- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}=
+- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/=
 - Authentication: None required
 - Response example *if FOREIGN_AUTHOR_ID is a follower*:
 #+BEGIN_SRC json
@@ -154,12 +154,12 @@
 
 ** Add follower
 - PUT [local]: Add FOREIGN_AUTHOR_ID as a follower of AUTHOR_ID
-- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}=
+- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/=
 - Authentication: Must be authenticated as AUTHOR_ID
 
 ** Remove follower
 - PUT [local]: Remove FOREIGN_AUTHOR_ID as a follower of AUTHOR_ID
-- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}=
+- URL: =/authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/=
 - Authentication: Must be authenticated as AUTHOR_ID
 
 ** Register a New User/Author
